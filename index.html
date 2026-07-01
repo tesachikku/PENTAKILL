@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#08080d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>최애돌 셀럽 : 펜타킬 광고 챌린지</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="최애돌 셀럽 : 펜타킬 광고 챌린지">
+      <section class="arena" id="arena">
+        <div class="campaign-title">
+          <p id="campaignTitle">펜타킬 챌린지</p>
+          <span id="campaignSubtitle">광고 선물 미션</span>
+        </div>
+
+        <div class="topbar" aria-label="플레이 정보">
+          <div class="stage-status">
+            <span id="stageLabel">1킬</span>
+            <span id="topTimer">TIME --.--s</span>
+          </div>
+          <div class="language-switch" aria-label="언어 선택">
+            <button type="button" data-lang="ko" class="active">KO</button>
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="ja">JP</button>
+            <button type="button" data-lang="vi">VI</button>
+          </div>
+          <div class="score-board" aria-label="현재 진행 상황">
+            <strong id="bestLabel">TOP 0</strong>
+          </div>
+        </div>
+
+        <div class="battle-frame">
+          <div class="battle-stage">
+            <img
+              class="battle-bg"
+              src="assets/battle-scene.png"
+              alt="마법 던전 전투 배경"
+            />
+            <img class="battle-character player-character" alt="" hidden />
+            <img class="battle-character enemy-character" alt="" hidden />
+          </div>
+        </div>
+
+        <div class="combo-pill" aria-live="polite">
+          <p id="statusText">1킬</p>
+          <span id="subText">공격 버튼을 누르면 시작합니다</span>
+        </div>
+
+        <div class="combo-row" aria-label="콤보 진행도">
+          <span class="combo active">킬</span>
+          <span class="combo">더블 킬</span>
+          <span class="combo">트리플 킬</span>
+          <span class="combo">쿼드라 킬</span>
+          <span class="combo">펜타 킬</span>
+        </div>
+
+        <div class="timing-pad" aria-label="타이밍 바">
+          <div class="bar-track" id="track">
+            <div class="success-zone" id="successZone"></div>
+            <div class="pointer" id="pointer"></div>
+            <div class="track-glow"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="attack-button" id="playButton" type="button" aria-label="공격">
+            <span id="attackText">공격</span>
+          </button>
+        </div>
+
+        <div class="feedback-pop" id="feedbackPop" aria-hidden="true"></div>
+        <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
+        <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <section class="result-modal" id="favoriteModal" aria-modal="true" role="dialog" hidden>
+      <div class="modal-panel">
+        <div class="modal-head">
+          <p id="modalTitle">ACE 달성!</p>
+          <span id="modalDesc">최애 선수를 선택하고 결과지를 만들어보세요.</span>
+        </div>
+
+        <div class="player-grid" id="playerGrid" aria-label="최애 선수 선택"></div>
+
+        <div class="modal-actions">
+          <button id="makeResultButton" type="button" disabled>결과지 만들기</button>
+          <button id="skipResultButton" type="button">나중에</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-modal" id="defeatModal" aria-modal="true" role="dialog" hidden>
+      <div class="modal-panel defeat-panel">
+        <div class="modal-head">
+          <p id="defeatTitle">패배!</p>
+          <span id="defeatDesc">펜타킬에 실패했습니다.</span>
+        </div>
+        <div class="modal-actions">
+          <button id="defeatRetryButton" type="button">다시 하기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-modal" id="resultModal" aria-modal="true" role="dialog" hidden>
+      <div class="modal-panel result-panel">
+        <canvas id="resultCanvas" width="600" height="900" aria-label="결과지 이미지"></canvas>
+        <div class="result-cta-stack" aria-label="결과 후속 액션">
+          <button id="giftResultButton" class="gift-cta" type="button">최애돌 셀럽에서 투표하고 선물하기</button>
+          <button id="shareResultButton" class="twitter-cta" type="button">X에 펜타킬 자랑하기</button>
+        </div>
+        <div class="modal-actions">
+          <button id="saveResultButton" type="button">저장</button>
+          <button id="closeResultButton" type="button">닫기</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="game.js"></script>
+  </body>
+</html>
